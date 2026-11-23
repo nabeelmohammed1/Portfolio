@@ -32,15 +32,12 @@ a.bb:hover .bb-board { border-color: var(--main-hover); }
 /* ---------- the side-scrolling walk (switched on by the script) ---------- */
 .walk.is-on { height: calc(var(--length) + 100svh); }
 .walk.is-on .walk-frame { position: sticky; top: var(--nav-height); height: calc(100svh - var(--nav-height)); overflow: hidden; padding: 0; }
-/* Fog that rolls in at the switch from beach to city (and back), hiding the swap.
+/* Black fade at the switch from beach to city (and back), hiding the swap.
    --fog peaks when you're right at the transition. */
 .walk.is-on .walk-fog {
   display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--fog, 0);
-  background:
-    radial-gradient(ellipse 55% 40% at 25% 65%, rgba(214, 202, 236, .85), transparent 75%),
-    radial-gradient(ellipse 60% 45% at 72% 50%, rgba(196, 180, 226, .8), transparent 75%),
-    radial-gradient(ellipse 50% 35% at 50% 25%, rgba(176, 156, 214, .7), transparent 75%),
-    linear-gradient(rgba(150, 128, 196, .55), rgba(198, 186, 228, .7) 55%, rgba(170, 150, 206, .65));
+  /* A fade to black (the old lavender fog was too bright) */
+  background: radial-gradient(ellipse 120% 100% at 50% 55%, #0b0a0e 40%, #000 100%);
 }
 /* Each set of billboards only shows in its own environment */
 .walk.is-on .bb--beach { opacity: var(--beach-vis, 1); }

@@ -72,7 +72,7 @@
       // Fog builds gently, peaks halfway, then clears; beach billboards fade out before
       // the peak and the city's fade in after it.
       const peak = Math.max(0, 1 - Math.abs(city - 0.5) * 2);
-      walk.style.setProperty("--fog", `${(ease(peak) * 0.9).toFixed(3)}`);
+      walk.style.setProperty("--fog", `${ease(peak).toFixed(3)}`);
       walk.style.setProperty("--beach-vis", `${ease(Math.max(0, 1 - city * 2.4)).toFixed(3)}`);
       walk.style.setProperty("--city-vis", `${ease(Math.max(0, city * 2.4 - 1.4)).toFixed(3)}`);
       walk.classList.toggle("in-city", city > 0.5);

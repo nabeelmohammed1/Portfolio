@@ -208,6 +208,66 @@ function setUpLinkPreview(links) {
   addEventListener("scroll", hide, { passive: true });
 }
 
+/* About page: "Easter eggs" in the intro shows a hint card on hover, styled like the
+   link previews. The key sequence only appears after 2.5 seconds of hovering.
+   Desktop only, since the easter egg needs a keyboard. */
+const EGG_REVEAL_MS = 2500;
+function setUpEggHint() {
+  const words = document.querySelectorAll("[data-egg-hint]");
+  if (!words.length || !mouseDevice.matches) return;
+
+  const box = document.createElement("div");
+  box.className = "link-preview egg-hint-card";
+  box.setAttribute("aria-hidden", "true");
+  box.innerHTML = `
+    <div class="link-preview__media egg-hint-card__keys" hidden>
+      <kbd>&uarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&darr;</kbd><kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>B</kbd><kbd>A</kbd>
+    </div>
+    <div class="link-preview__text">
+      <p class="link-preview__title">Do you remember the Konami code??</p>
+      <p class="link-preview__where">Try it anywhere on this site</p>
+    </div>`;
+  document.body.append(box);
+
+  const OFFSET = 24;
+  const EDGE = 16;
+  const place = (x, y) => {
+    const width = box.offsetWidth;
+    const height = box.offsetHeight;
+    const fitsRight = x + OFFSET + width <= innerWidth - EDGE;
+    box.style.left = `${fitsRight ? x + OFFSET : Math.max(EDGE, x - OFFSET - width)}px`;
+    box.style.top = `${Math.min(Math.max(EDGE, y - height / 2), innerHeight - height - EDGE)}px`;
+  };
+  const keys = box.querySelector(".egg-hint-card__keys");
+  keys.querySelectorAll("kbd").forEach((key, i) => key.style.setProperty("--i", i));
+  let revealTimer = 0;
+  let last = { x: 0, y: 0 };
+  const hide = () => {
+    clearTimeout(revealTimer);
+    box.classList.remove("is-visible");
+    keys.hidden = true;
+  };
+
+  words.forEach((word) => {
+    word.classList.add("is-hintable");
+    const placeBeside = (event) => {
+      last = { x: Math.max(event.clientX, word.getBoundingClientRect().right), y: event.clientY };
+      place(last.x, last.y);
+    };
+    word.addEventListener("mouseenter", (event) => {
+      keys.hidden = true;
+      box.classList.add("is-visible");
+      placeBeside(event);
+      // Still hovering after a moment: show the code itself.
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(() => { keys.hidden = false; place(last.x, last.y); }, EGG_REVEAL_MS);
+    });
+    word.addEventListener("mousemove", placeBeside);
+    word.addEventListener("mouseleave", hide);
+  });
+  addEventListener("scroll", hide, { passive: true });
+}
+
 /* "Contact Me" opens a small menu with LinkedIn or Email instead of going straight
    to email. Without scripts the button still works as a plain email link. */
 function setUpContactMenu() {
@@ -1098,6 +1158,7 @@ function runLoader(startHero) {
 setUpLinks();
 setUpContactMenu();
 setUpAboutLinks();
+setUpEggHint();
 setUpMobileNav();
 setUpFilters();
 setUpImageTrail();
