@@ -5,6 +5,8 @@
    kind   sets the node's header colour, like Unreal's node types:
           "event" (red), "function" (blue), "pure" (green), "macro" (grey)
    media  { type: "image" | "video", src: "assets/...", poster: "..." },
+          { type: "gallery", images: [{ src, alt }, ...] } for several photos (the node shows
+          the first; the popup lets people flip through them all),
           { type: "instagram", user: "name" } for a live Instagram profile card,
           or null to show an empty preview slot
    link   optional { url, label }: a button under the description
@@ -12,12 +14,33 @@
    --------------------------------------------------------------- */
 const EXPERIMENTS = [
   {
+    title: "Nike x SCAD: ATL in Every Step",
+    kind: "pure",
+    category: "Custom Sneaker Design",
+    media: { type: "gallery", images: [
+      { src: "assets/images/exp-nike-af1-1.webp", alt: "Nabeel's hand-painted Air Force 1, outer side, with baseball stitching and pinstripes on the toe" },
+      { src: "assets/images/exp-nike-af1-2.webp", alt: "The other side of the painted Air Force 1, with red, black and orange panels" },
+      { src: "assets/images/exp-nike-af1-3.webp", alt: "The finished shoe displayed on the pegboard wall in the Nike store" },
+      { src: "assets/images/exp-nike-af1-4.webp", alt: "The ATL in Every Step wall plaque listing the artists, including Nabeel Mohammed" },
+    ] },
+    pins: [["Shoe", "Nike Air Force 1"], ["On display", "Nike Store, Lenox Mall"]],
+    text: "An Air Force 1 designed and painted for ATL in Every Step, a Nike x SCAD wall of custom shoes in the Nike store at Lenox Mall.",
+  },
+  {
     title: "Y2K Title Sequence",
     kind: "event",
     category: "Title Sequence",
     media: { type: "video", src: "assets/videos/exp-y2k-title.mp4", poster: "assets/images/exp-y2k-title-poster.webp" },
     pins: [["Engine", "Unreal Engine 5"], ["Type", "Title sequence concept"]],
     text: "A title sequence concept for a Y2K movie, built in Unreal Engine 5.",
+  },
+  {
+    title: "Visual Music",
+    kind: "pure",
+    category: "Abstract Animation",
+    media: { type: "video", src: "assets/videos/exp-visual-music.mp4", poster: "assets/images/exp-visual-music-poster.webp" },
+    pins: [["Software", "After Effects"], ["Format", "Looping video"]],
+    text: "An experiment in abstract looping visual music.",
   },
   {
     title: "Branch Motion",
@@ -28,20 +51,12 @@ const EXPERIMENTS = [
     text: "A motion experiment exploring Unreal Engine 5's motion design tools.",
   },
   {
-    title: "Visual Music",
-    kind: "pure",
-    category: "Abstract Animation",
-    media: { type: "video", src: "assets/videos/exp-visual-music.mp4", poster: "assets/images/exp-visual-music-poster.webp" },
-    pins: [["Software", "After Effects"], ["Format", "Looping video"]],
-    text: "An experiment in abstract visual music: a looping video made in After Effects.",
-  },
-  {
     title: "Desert Render",
     kind: "function",
     category: "Level Design & Sequencer",
     media: { type: "video", src: "assets/videos/exp-desert-render.mp4", poster: "assets/images/exp-desert-render-poster.webp" },
     pins: [["Engine", "Unreal Engine 5"], ["Tools", "Sequencer"]],
-    text: "A UE5 level design and Sequencer experiment: a render of a desert as it moves from sunrise to midday.",
+    text: "A render of a desert as it moves from sunrise to midday.",
   },
   {
     title: "Nova Bomb Rework",
@@ -99,6 +114,12 @@ const KIND_ICONS = { event: "◆", function: "ƒ", pure: "●", macro: "▣" };
     if (media.type === "video") {
       return `<div class="bp-node__media" data-video-box><video src="${media.src}"${media.poster ? ` poster="${media.poster}"` : ""}
         muted loop playsinline preload="metadata" aria-label="${escape(title)}"></video><span class="video-hint" aria-hidden="true">Hover to play</span></div>`;
+    }
+    if (media.type === "gallery") {
+      // Shows the first photo, with a count so people know there are more
+      const first = media.images[0];
+      return `<div class="bp-node__media bp-node__media--gallery"><img src="${first.src}" alt="${escape(first.alt || title)}" loading="lazy" decoding="async" draggable="false">
+        <span class="bp-node__count" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13"><rect x="1.5" y="3.5" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 1.5h9a1 1 0 0 1 1 1v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>1 / ${media.images.length}</span></div>`;
     }
     return `<div class="bp-node__media"><img src="${media.src}" alt="${escape(media.alt || title)}" loading="lazy" decoding="async" draggable="false"></div>`;
   };

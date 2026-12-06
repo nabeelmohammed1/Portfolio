@@ -567,6 +567,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bp-node__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #0b0b0b; }
 .bp-node__media img, .bp-node__media video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .bp-node__media--empty { display: grid; place-items: center; border: 1px dashed rgba(255, 255, 255, .18); }
+/* Photo galleries: a small "1 / 4" badge on the cover photo */
+.bp-node__count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; background: rgba(16, 16, 16, .78); border-radius: 4px; font-size: 12px; line-height: 18px; color: #fff; pointer-events: none; }
 .bp-node__media--empty span { font-size: 14px; color: var(--text-tertiary); }
 .bp-node__media .video-hint { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; background: rgba(16, 16, 16, .75); border-radius: 4px; font-size: 12px; line-height: 18px; transition: opacity .2s; pointer-events: none; }
 .bp-node__media.is-playing .video-hint { opacity: 0; }
