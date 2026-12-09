@@ -32,7 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lexend:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=db0730c8">
+  <link rel="stylesheet" href="css/styles.css?v=0c99bfac">
+  <link rel="stylesheet" href="css/section-nav.css?v=4ca580a2">
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -189,7 +190,8 @@
       </div>
     </section>
 
-    <section class="container project-section" aria-label="More projects">
+    <section class="container project-section project-more" aria-labelledby="more-projects-title">
+      <h2 class="section-title" id="more-projects-title">View Other Projects</h2>
       <div class="work-grid">
         <article class="card">
           <a class="card__cover" href="notlb.html" aria-label="Night of the Living Bubble: view project page"></a>
@@ -201,7 +203,7 @@
         </article>
         <article class="card">
           <a class="card__cover" href="dog.html" aria-label="DogWater Studios: view project page"></a>
-          <div class="card__media"><img src="assets/images/dogwater-studios.webp" alt="DogWater Studios logo" width="632" height="444" decoding="async"></div>
+          <div class="card__media card__media--outlined"><img src="assets/images/dogwater-studios.webp" alt="DogWater Studios logo" width="632" height="444" decoding="async"></div>
           <div class="card__meta">
             <div class="card__row"><span>Unreal Engine Developer</span><h3 class="card__title">DogWater Studios</h3></div>
             <div class="card__row card__row--small"><span>Unreal Engine 5.7 | 5.8</span><span>2026</span></div>
@@ -221,6 +223,7 @@
     </div>
   </footer>
   <script src="js/site.js?v=568749e4"></script>
+  <script src="js/section-nav.js?v=e6c9224a"></script>
   <script src="js/easter-egg.js?v=80db6c33"></script>
 </body>
 </html>

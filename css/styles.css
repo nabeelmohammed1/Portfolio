@@ -189,6 +189,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 .card__media { aspect-ratio: 632 / 444; overflow: hidden; }
+/* Cards whose art blends into the page (DogWater): a subtle 0.5px inside border, as in the Figma.
+   Drawn on top of the frame so it stays still while the image zooms on hover. */
+.card__media--outlined { position: relative; }
+.card__media--outlined::after { content: ""; position: absolute; inset: 0; border: .5px solid var(--border); pointer-events: none; }
 .card__media img {
   width: 100%;
   height: 100%;
@@ -210,6 +214,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .more { padding-top: 73px; padding-bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 51px; }
 .more .section-title { color: #fff; text-align: center; }
 .more .work-grid { width: 100%; }
+/* Project pages: "View Other Projects" heading above the other project cards, styled like the home page's */
+.project-more { display: flex; flex-direction: column; align-items: center; gap: 51px; }
+.project-more .section-title { color: #fff; text-align: center; }
+.project-more .work-grid { width: 100%; }
 
 /* Info overlay on the home page photos (built by site.js) */
 .photo-info { position: relative; cursor: pointer; }
@@ -474,7 +482,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: repeating-linear-gradient(90deg, var(--main) 0 6px, transparent 6px 9px);
   transform: scaleX(0); transform-origin: left;
 }
-.project-heading--centre.reveal-heading::after, .more .reveal-heading::after { margin-inline: auto; transform-origin: center; }
+.project-heading--centre.reveal-heading::after, .more .reveal-heading::after, .project-more .reveal-heading::after { margin-inline: auto; transform-origin: center; }
 .reveal-heading.is-in::after { transform: scaleX(1); transition: transform .45s steps(8) .15s; }
 
 .title-word { display: inline-block; white-space: nowrap; }
